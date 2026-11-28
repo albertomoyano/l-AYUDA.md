@@ -1,0 +1,915 @@
+% ============================================================
+% preambulo-contrato.tex
+% ------------------------------------------------------------
+% CONTRATO VERSIÓN 14
+% ------------------------------------------------------------
+% v2: LAS PRIMERAS DEL LIBRO —\gbPortadilla, \gbPortada,
+% \gbCreditos— (SC-25).
+% v3: \gbNombrePortada, QUE EL PREÁMBULO DEL PROYECTO USA EN
+% \gbautoriaportada.
+% v4: AUTORÍA EN LA APERTURA DE LA PIEZA (SC-26).
+% v5: AUTORÍA EN EL SUMARIO (SC-26).
+% v6: CORTE DE LÍNEA EN TÍTULOS (SC-28): \gbCorteTitulo;
+% \gbCapitulo Y \gbCapituloSinNumero, QUE LA HOJA EMITE; Y
+% \gbParte, \gbEncabezadoPieza Y \gbIndice RECIBEN LA VERSIÓN
+% PLANA Y LA COMPUESTA DEL TÍTULO POR SEPARADO.
+% v7: NOTA AL PIE EN UN TÍTULO DE SECCIÓN (SC-29): \gbNotaTitulo.
+% v8: TACHADO Y SUBRAYADO (SC-30): \gbTachado Y \gbSubrayado.
+% v9: NUMERACIÓN DE FIGURAS, CUADROS Y ECUACIONES POR PIEZA:
+% \gbCapituloSinNumero REINICIA LOS CONTADORES (\gbReiniciarPieza)
+% Y \thefigure, \thetable Y \theequation OMITEN EL PREFIJO EN UNA
+% PIEZA SIN NÚMERO.
+% v10: RECUADROS (SC-41): gbRecuadro Y gbRecuadroBarra, CON EL
+% COLOR gbcolorbase QUE DEFINE LA ESTÉTICA.
+% v11: CÓDIGO (SC-42): EL ENTORNO gbCodigo, LAS MACROS DE LÍNEA
+% \gbnl, \gbnc Y \gbret, LAS DE TOKEN DE skylighting
+% (\KeywordTok Y LAS DEMÁS) Y EL PIE \gbPieCodigo CON SU
+% CONTADOR gbcodigo, NUMERADO COMO LAS FIGURAS. listings SE
+% RETIRA: LO REEMPLAZA fancyvrb.
+% v12: CONVERSACIÓN (SC-43): EL ENTORNO gbconversacion Y LA MACRO
+% \gbetiqueta. SE RETIRAN gbparlamento Y \gblocutor.
+% v13: DEDICATORIA: EL ENTORNO gbdedicatoria Y LA MEDIDA
+% \gbBajadaDedicatoria, QUE DEFINE LA ESTÉTICA.
+% v14: VERSO (SC-49): EL PAQUETE verse; gbverso PASA A SER EL
+% verse DEL PAQUETE (CADA VERSO TERMINA EN \\, CADA ESTROFA EN
+% \\!, LA SANGRÍA ES \vin) Y SE AGREGA gbversoepigrafe.
+% v15: CIFRAS Y CANTIDADES (SC-64, SC-65): siunitx CON SU
+% \sisetup, Y LA UNIDAD \euro. EL XSLT EMITE \num, \SI Y \SIrange.
+% v16: CUADROS (SC-66): \gbCuadroLetra, \gbCuadroCuerpoNormal,
+% \gbCuadroCuerpoChico, \gbCuadroSepNormal Y \gbCuadroSepEstrecha.
+% v17: CUADROS, ENTREGA 2 (SC-66): EL PAQUETE rotating (sidewaystable)
+% Y LOS TEXTOS DE CONTINUACIÓN \gbCuadroContinua Y \gbCuadroViene.
+% v18: ÍNDICES ONOMÁSTICO Y DE CONCEPTOS (SC-77): EL XSLT EMITE
+% \index CON LOS FORMATOS \gbIndNota Y \gbIndPrincipal; EL ÍNDICE
+% names AGREGA |hyperpage (hyperref VA CON hyperindex=false, GV-159).
+% v19: SIGLAS (1.18.0): \gbextranjero, EL DESARROLLO DE UNA SIGLA EN
+% OTRO IDIOMA, Y LA LISTA DE SIGLAS: \gbSiglasInicio, \gbSiglaMedir,
+% EL ENTORNO gbsiglas Y LA MEDIDA \gbSiglasSep.
+% v20: GLOSARIO (1.18.0): EL ENTORNO gbglosario, \gbGlosarioLetra,
+% \gbGlosarioAncla, \gbGlosarioTermino, \gbGlosarioSep,
+% \gbGlosarioVease, \gbGlosarioRemite Y LA MEDIDA \gbGlosarioSangria.
+% v21: SE PARTE (07/11/2026). LO QUE LAS DOS HOJAS DE LaTeX
+% EMITEN Y NO DEPENDE DEL CAPÍTULO PASA A preambulo-contrato-comun.tex,
+% QUE ESTE ARCHIVO CARGA PRIMERO; ACÁ QUEDA LO DE LIBROS. SIN CAMBIOS
+% DE COMPORTAMIENTO: gbcodigo SE DECLARA EN EL COMÚN Y ACÁ SE LE SUMA
+% EL REINICIO POR CAPÍTULO, Y citereset=chapter SALE DE LOS
+% cita-*-config.tex Y SE FIJA ACÁ DESPUÉS DE CARGAR biblatex.
+% v22: NOTA CON SÍMBOLO EN UN TÍTULO DE SECCIÓN (SC-86):
+% \gbNotaSimbolo, \gbNotaTituloSimbolo, \gbSimboloNota, \gbMarcaNota
+% Y \gbBaseSimbolo. LA ESTÉTICA ARMA \thefootnote CON \gbMarcaNota.
+% v23: CORTE DE LÍNEA EN UN TÍTULO DE SECCIÓN DEL .md (SC-63):
+% \gbCorteSeccion, QUE ES \newline. CON \gbCorteTitulo (\\) LA
+% SEGUNDA LÍNEA CAÍA DEBAJO DEL NÚMERO (GV-192).
+% v24: FÓRMULAS (SC-110): amsmath EXPLÍCITO Y EL PUNTO DECIMAL EN LA
+% MATEMÁTICA (\decimalpoint), EN preambulo-contrato-comun.tex.
+% ------------------------------------------------------------
+% DEFINE TODO LO QUE docbook-to-latex.xsl PUEDE EMITIR EN LOS
+% FRAGMENTOS DE CAPÍTULO. ES LA CAPA QUE UNA EDITORIAL
+% CONSERVA CUANDO REEMPLAZA LA ESTÉTICA: SI FALTA UNA DE
+% ESTAS DEFINICIONES, EL LIBRO NO COMPILA; SI ESTÁ DEFINIDA
+% DISTINTO, COMPILA Y SALE MAL.
+%
+% CUANDO SE AGREGUE VOCABULARIO NUEVO, SUBIR LA VERSIÓN DEL
+% CONTRATO. EL main.tex DECLARA LA QUE NECESITA Y ESTA CAPA
+% LA VERIFICA: ASÍ UN PREÁMBULO VIEJO FRENA EN LA PRIMERA
+% LÍNEA CON UN MENSAJE ÚTIL, EN VEZ DE DAR UN
+% "Undefined control sequence" EN LA PÁGINA 140.
+% ------------------------------------------------------------
+% DEPENDE DE preambulo-proyecto.tex, QUE VA ANTES.
+% ============================================================
+
+\def\gbContratoVersion{24}
+
+% ============================================================
+% \gbRequiereContrato{N}
+% PROPÓSITO : EL main.tex DECLARA QUÉ VERSIÓN NECESITA.
+% PARÁMETRO : N — versión requerida
+% ============================================================
+\newcommand{\gbRequiereContrato}[1]{%
+  \ifnum#1>\gbContratoVersion\relax
+    \PackageError{gbpublisher}{%
+      Este preambulo implementa el contrato \gbContratoVersion\space
+      y el libro requiere el #1}{%
+      Actualizar preambulo-contrato.tex.}%
+  \fi}
+
+% ============================================================
+% LO COMÚN CON REVISTAS (v21)
+% ------------------------------------------------------------
+% CORTE Y NOTA EN TÍTULOS, TACHADO Y SUBRAYADO, PAQUETES, babel,
+% csquotes, CIFRAS, CUADROS, BLOQUES, LLAMADAS DE ATENCIÓN Y
+% CÓDIGO. VA PRIMERO: LO DE LIBROS QUE SIGUE SON DEFINICIONES QUE
+% USAN ESOS PAQUETES, Y biblatex PIDE babel Y csquotes ANTES.
+% ============================================================
+\input{preambulo-contrato-comun}
+
+% ============================================================
+% CORTE DE LÍNEA EN UN TÍTULO DE SECCIÓN (CONTRATO 23, SC-63)
+% ------------------------------------------------------------
+% \gbCorteSeccion: LA EMITE docbook-to-latex.xsl PARA EL
+% <?gb-corte?> DE UN TÍTULO DE SECCIÓN DEL .md, SOLO EN LA
+% APERTURA. ES \newline Y NO \\ (\gbCorteTitulo): LA ESTÉTICA
+% COMPONE LAS SECCIONES CON LA FORMA hang DE titlesec Y
+% \raggedright, QUE CAMBIA \\ POR \@centercr, Y \@centercr
+% TERMINA EL PÁRRAFO: LA SEGUNDA LÍNEA EMPEZABA OTRO, SIN LA
+% SANGRÍA COLGANTE, Y CAÍA DEBAJO DEL NÚMERO. \newline CORTA LA
+% LÍNEA DENTRO DEL MISMO PÁRRAFO, Y LA SEGUNDA QUEDA ALINEADA CON
+% EL TEXTO DEL TÍTULO, COMO CUANDO LaTeX LO PARTE SOLO (GV-192).
+%
+% \gbCorteTitulo SIGUE SIENDO \\: LO USAN LOS TÍTULOS CENTRADOS
+% (CAPÍTULO, PARTE, PORTADA), DONDE \newline AGREGARÍA UN \hfil
+% QUE CORRE LA LÍNEA CORTADA HACIA LA IZQUIERDA.
+%
+% EN UNA CADENA PDF ES UN ESPACIO, COMO \gbCorteTitulo: EL
+% SUMARIO YA VA SIN EL CORTE, PERO UN TÍTULO PUEDE LLEGAR A
+% hyperref POR OTRO CAMINO.
+% ============================================================
+\newcommand{\gbCorteSeccion}{\newline}
+\AddToHook{package/hyperref/after}{%
+  \pdfstringdefDisableCommands{\def\gbCorteSeccion{ }}}
+
+% ============================================================
+% NOTA CON SÍMBOLO EN UN TÍTULO DE SECCIÓN (CONTRATO 22, SC-86)
+% ------------------------------------------------------------
+% \gbNotaTituloSimbolo{N}{TEXTO}: LA EMITE docbook-to-latex.xsl
+% PARA UN <footnote label="…"> EN EL ARGUMENTO OBLIGATORIO DE UN
+% TÍTULO; \gbNotaSimbolo{N}{TEXTO}, FUERA DE UN TÍTULO. N ES EL
+% ÍNDICE DEL DICCIONARIO (1 A 8, nota-simbolo-comun.xsl).
+%
+% LA NOTA ES \footnote[\gbBaseSimbolo + N]: CON EL ARGUMENTO
+% OPCIONAL, \footnote NO AVANZA EL CONTADOR, Y LAS NUMERADAS
+% SIGUEN 1, 2, 3. \thefootnote (EN LA ESTÉTICA, CON \gbMarcaNota)
+% VE UN VALOR MAYOR QUE LA BASE Y COMPONE EL SÍMBOLO, SIN
+% CORCHETES, EN LA LLAMADA Y AL PIE.
+%
+% POR QUÉ NO UN \footnote AGRUPADO CON \thefootnote LOCAL: EN UN
+% TÍTULO, titlesec 2.16 CAMBIA \footnote POR \footnotemark MÁS UN
+% \footnotetext QUE COMPONE DESPUÉS DEL TÍTULO, FUERA DEL GRUPO:
+% AL PIE SALÍA EL NÚMERO EN VEZ DEL SÍMBOLO (MEDIDO, GV-190). CON
+% EL NÚMERO EXPLÍCITO, LA LLAMADA Y EL TEXTO USAN EL MISMO VALOR.
+% titlesec GUARDA UNA SOLA NOTA POR TÍTULO: VA UNA (SC-29).
+%
+% hyperref NO VINCULA LA LLAMADA DE UN TÍTULO: titlesec LA ARMA
+% CON \footnotemark[N] (MEDIDO, GV-190). LA DE UN PÁRRAFO, SÍ.
+%
+% EL DICCIONARIO ES EL DE LA AMS SIN ‖, QUE IBM Plex Sans NO TIENE:
+% * † ‡ § ¶ ** †† ‡‡. GEMELOS: nota-simbolo.lua Y
+% nota-simbolo-comun.xsl, EN EL MISMO ORDEN.
+% ============================================================
+\newcommand*{\gbBaseSimbolo}{1000}
+\newcommand*{\gbSimboloNota}[1]{%
+  \ifcase#1\relax\or*\or\textdagger\or\textdaggerdbl\or\S\or\P%
+  \or**\or\textdagger\textdagger\or\textdaggerdbl\textdaggerdbl\fi}
+% #1: LA MARCA DE LA NOTA NUMERADA, COMO LA QUIERE LA ESTÉTICA
+\newcommand*{\gbMarcaNota}[1]{%
+  \ifnum\value{footnote}>\gbBaseSimbolo\relax
+    \gbSimboloNota{\numexpr\value{footnote}-\gbBaseSimbolo\relax}%
+  \else
+    #1%
+  \fi}
+\newcommand{\gbNotaSimbolo}[2]{%
+  \footnote[\numexpr\gbBaseSimbolo+#1\relax]{#2}}
+% AL MEDIR EL TÍTULO NO SE EMITE NADA, COMO \gbNotaTitulo (GV-70)
+\newcommand{\gbNotaTituloSimbolo}[2]{%
+  \iftitlemeasuring{}{\gbNotaSimbolo{#1}{#2}}}
+
+% ============================================================
+% HOJAS DE CORTESÍA
+% ------------------------------------------------------------
+% Dos páginas en blanco al inicio —una hoja— que todo libro
+% lleva. Entran en la paginación: son i y ii, y el sumario
+% empieza en iii.
+%
+% \hbox{} ES IMPRESCINDIBLE: UNA PÁGINA SIN NINGÚN MATERIAL NO
+% SE EMITE, ASÍ QUE UN \newpage SOBRE UNA PÁGINA VACÍA NO
+% PRODUCE NADA Y EL CONTADOR NO AVANZA. LA CAJA VACÍA DA EL
+% MÍNIMO DE CONTENIDO QUE OBLIGA A COMPONERLA.
+%
+% \thispagestyle{empty} LES QUITA EL FOLIO: SE CUENTAN PERO NO
+% SE IMPRIME EL NÚMERO.
+% ============================================================
+\newcommand{\gbHojasCortesia}{%
+	\thispagestyle{empty}\hbox{}\newpage
+	\thispagestyle{empty}\hbox{}\newpage}
+
+% ============================================================
+% ENCABEZADO DE PIEZA GENERADA
+% ------------------------------------------------------------
+% Para las piezas sin cuerpo que llevan título propio —los tres
+% índices, la bibliografía declarada como pieza—. El título sale
+% de capitulos.titulo_capitulo, que es donde el editor lo
+% escribe, y no del preámbulo.
+%
+% EL TÍTULO VA AL FOLIO CORRIDO POR \gbMarcasPieza, EL MISMO
+% CAMINO QUE USAN LAS PIEZAS CON CUERPO. NO SE USA \markboth
+% DIRECTO: ESO PONÍA EL TÍTULO EN LOS DOS LADOS DEL FOLIO Y
+% CONVIVÍA MAL CON EL ESTILO DE PÁGINA, QUE YA LEE
+% \gbTituloFolio Y \gbAutoriaFolio.
+%
+% LA AUTORÍA VA VACÍA: UN ÍNDICE NO TIENE AUTOR.
+%
+% \gbEncabezadoPieza{PLANO}{COMPUESTO} (CONTRATO 6): EL TÍTULO
+% COMPUESTO VA A LA APERTURA; EL PLANO, AL SUMARIO Y AL FOLIO
+% (SC-28).
+% ============================================================
+\newcommand{\gbEncabezadoPieza}[2]{%
+	\chapter*{#2}%
+	\addcontentsline{toc}{chapter}{#1}%
+	\gbMarcasPieza{#1}{}}
+
+% ============================================================
+% ÍNDICE CON SU ENCABEZADO
+% ------------------------------------------------------------
+% \printindex HACE UN \clearpage INTERNO AUNQUE EL ÍNDICE SE
+% DECLARE CON title={}. SIN NEUTRALIZARLO, EL ENCABEZADO QUEDA
+% SOLO EN UNA PÁGINA Y LA LISTA EMPIEZA EN LA SIGUIENTE.
+%
+% EL \let VA DENTRO DE UN GRUPO: FUERA DE ÉL \clearpage TIENE QUE
+% SEGUIR FUNCIONANDO, Y EL COLOFÓN QUE VIENE DESPUÉS LO NECESITA.
+%
+% \gbIndice{PLANO}{COMPUESTO}{ÍNDICE} (CONTRATO 6).
+% ============================================================
+\newcommand{\gbIndice}[3]{%
+	\gbEncabezadoPieza{#1}{#2}%
+	\begingroup
+	\let\clearpage\relax
+	\raggedright
+	\small
+	\printindex[#3]%
+	\endgroup}
+
+% ============================================================
+% MARCAS DE PIEZA PARA EL FOLIO CORRIENTE
+% ------------------------------------------------------------
+% El folio lleva el título abreviado y la autoría de la pieza,
+% que son datos de la base y no del manuscrito. El generador los
+% emite antes de cada \include y el estilo de página los lee.
+%
+% \chaptertitle de titlesec trae el título COMPLETO, que en un
+% folio de una línea no entra. Y la autoría del capítulo no
+% existe en LaTeX: en el preámbulo legacy se declaraba a mano
+% con \Author{} en cada pieza.
+%
+% SE DEFINEN VACÍAS PARA QUE EL ESTILO DE PÁGINA PUEDA LEERLAS
+% ANTES DE QUE EL GENERADOR LAS COMPLETE: EN PRELIMINARES Y
+% POSLIMINARES HAY PIEZAS QUE NO LLEVAN MARCAS.
+% ============================================================
+\newcommand{\gbTituloFolio}{}
+\newcommand{\gbAutoriaFolio}{}
+\newcommand{\gbMarcasPieza}[2]{%
+  \renewcommand{\gbTituloFolio}{#1}%
+  \renewcommand{\gbAutoriaFolio}{#2}}
+
+% ============================================================
+% AUTORÍA EN LA APERTURA DE LA PIEZA (CONTRATO 4)
+% ------------------------------------------------------------
+% En un libro colectivo, debajo del título de cada pieza van sus
+% autores; en un libro de autor, solo en la pieza que firma otra
+% persona, como un prólogo ajeno. El generador emite
+% \gbAperturaPieza{LÍNEA} antes de cada \include: la línea ya
+% viene armada —cada nombre en \gbNombreApertura, comas y «y» o
+% «e» en letra normal— o vacía.
+%
+% \gbComponerApertura LA COMPONE CON \gbDisenoApertura Y LA
+% VACÍA. LA ESTÉTICA LO LLAMA EN EL after-code DE
+% \titleformat{\chapter}, QUE CORRE TAMBIÉN CON \chapter*.
+% SE VACÍA AL USARLA PORQUE LA BIBLIOGRAFÍA DE biblatex Y LOS
+% ÍNDICES TAMBIÉN ABREN CON \chapter* SIN PASAR POR EL
+% GENERADOR: SIN ESO, REPETIRÍAN LOS AUTORES DE LA PIEZA
+% ANTERIOR. \global PORQUE EL after-code CORRE DENTRO DE UN
+% GRUPO.
+% ============================================================
+\def\gbLineaApertura{}
+\newcommand{\gbAperturaPieza}[1]{\gdef\gbLineaApertura{#1}}
+\newcommand{\gbComponerApertura}{%
+  \ifx\gbLineaApertura\empty\else
+    \gbDisenoApertura{\gbLineaApertura}%
+    \global\let\gbLineaApertura\empty
+  \fi}
+
+% ============================================================
+% AUTORÍA EN EL SUMARIO (CONTRATO 5)
+% ------------------------------------------------------------
+% En un libro colectivo —o en una pieza que firma otra persona
+% en un libro de autor, como un prólogo ajeno— la entrada de la
+% pieza en el sumario lleva arriba sus autores. El generador emite
+% \gbIndicePieza{LÍNEA} antes de cada \include, con los nombres
+% completos ya unidos, o vacía.
+%
+% EL DATO TIENE QUE QUEDAR EN EL .toc ANTES DE LA ENTRADA DE LA
+% PIEZA. POR ESO SE ENVUELVE \addcontentsline: CUANDO LA ENTRADA
+% ES UN CAPÍTULO DEL SUMARIO (toc/chapter), PRIMERO ESCRIBE
+% \gbAutoresIndice{LÍNEA} Y DESPUÉS LA ENTRADA. PASAN POR ACÁ
+% LOS DOS CASOS: \chapter, QUE ESCRIBE SU ENTRADA SOLO, Y
+% \chapter* SEGUIDO DE \addcontentsline.
+%
+% LA LÍNEA SE VACÍA AL ESCRIBIRLA, COMO LA DE LA APERTURA: LA
+% BIBLIOGRAFÍA Y LOS ÍNDICES NO SE QUEDAN CON AUTORES AJENOS.
+%
+% SE ENVUELVE EN \AtBeginDocument PARA TOMAR LA VERSIÓN DE
+% \addcontentsline QUE DEJA hyperref, QUE SE CARGA DESPUÉS. UN
+% SOLO # DENTRO DE \AtBeginDocument (VERIFICADO).
+%
+% AL LEER EL .toc, \gbAutoresIndice GUARDA LA LÍNEA Y LA ENTRADA
+% SIGUIENTE LA COMPONE CON \gbComponerAutoresIndice, QUE LA
+% ESTÉTICA LLAMA DESDE \titlecontents{chapter}.
+% ============================================================
+\def\gbLineaIndice{}
+\def\gbIndiceTipoCapitulo{toc/chapter}
+\newcommand{\gbIndicePieza}[1]{\gdef\gbLineaIndice{#1}}
+\AtBeginDocument{%
+  \let\gbAddContentsLineOriginal\addcontentsline
+  \renewcommand{\addcontentsline}[3]{%
+    \def\gbIndiceTipo{#1/#2}%
+    \ifx\gbIndiceTipo\gbIndiceTipoCapitulo
+      \ifx\gbLineaIndice\empty\else
+        \addtocontents{toc}{\protect\gbAutoresIndice{\gbLineaIndice}}%
+        \global\let\gbLineaIndice\empty
+      \fi
+    \fi
+    \gbAddContentsLineOriginal{#1}{#2}{#3}}}
+\def\gbAutoresEnIndice{}
+\newcommand{\gbAutoresIndice}[1]{\gdef\gbAutoresEnIndice{#1}}
+\newcommand{\gbComponerAutoresIndice}{%
+  \ifx\gbAutoresEnIndice\empty\else
+    \gbDisenoAutoresIndice{\gbAutoresEnIndice}%
+    \global\let\gbAutoresEnIndice\empty
+  \fi}
+
+% ============================================================
+% 1. LO DE LIBROS QUE PIDE babel: SIGLAS Y GLOSARIO (1.18.0)
+% ------------------------------------------------------------
+% LOS PAQUETES, babel Y csquotes ESTÁN EN EL CONTRATO COMÚN
+% ============================================================
+
+% EL DESARROLLO DE UNA SIGLA EN OTRO IDIOMA (1.18.0): CURSIVA Y LA
+% PARTICIÓN DE SU IDIOMA. LO ESCRIBE docbook-to-latex.xsl DESDE UN
+% <foreignphrase xml:lang="en">: \gbextranjero{en}{World Health
+% Organization}. EL NOMBRE DE babel DE CADA CÓDIGO LO DEFINE GAMBAS
+% (m_GenerarPDFLibro.DefinicionesCita) CON \csname gbbabel@<código>,
+% Y AGREGA ESE IDIOMA A \gbidiomas PARA QUE babel LO CARGUE. UN CÓDIGO
+% SIN DEFINIR CORTA LA COMPILACIÓN CON UN MENSAJE: COMPONER CON OTRA
+% PARTICIÓN SERÍA UN ERROR QUE NADIE VE (MEDIDO CON lualatex Y babel
+% DE TeX Live 2023: \foreignlanguage ACEPTA EL \csname, Y DENTRO
+% \languagename ES english).
+\newcommand*{\gbextranjero}[2]{%
+  \ifcsname gbbabel@#1\endcsname
+    \foreignlanguage{\csname gbbabel@#1\endcsname}{\emph{#2}}%
+  \else
+    \PackageError{gbpublisher}{El idioma «#1» de una sigla no tiene
+      nombre de babel}{Las definiciones del proyecto no lo traen: hay
+      que generar el PDF desde gbpublisher}%
+  \fi}
+
+% LA LISTA DE SIGLAS DEL LIBRO (1.18.0): DOS COLUMNAS ALINEADAS, LA
+% SIGLA Y SU DESARROLLO (DECISIÓN DE ALBERTO, 31/10). LA ESCRIBE
+% docbook-to-latex.xsl ASÍ:
+%   \gbSiglasInicio
+%   \gbSiglaMedir{OMS} \gbSiglaMedir{SITRAC-SITRAM} …
+%   \begin{gbsiglas}
+%   \item[OMS] Organización Mundial de la Salud
+%   \end{gbsiglas}
+% LA PRIMERA COLUMNA MIDE LO QUE LA SIGLA MÁS ANCHA DE LA LISTA; LA
+% SEGUNDA EMPIEZA \gbSiglasSep DESPUÉS, Y UN DESARROLLO LARGO SIGUE
+% ALINEADO EN ELLA. ES UNA list DE LaTeX: SE PARTE ENTRE PÁGINAS.
+% \gbSiglasSep ES DE LA ESTÉTICA, QUE PUEDE CAMBIARLA CON \setlength.
+\newlength{\gbSiglasSep}
+\setlength{\gbSiglasSep}{1.5em}
+\newlength{\gbSiglasAncho}
+\newlength{\gbSiglaTmp}
+\newcommand{\gbSiglasInicio}{\setlength{\gbSiglasAncho}{0pt}}
+\newcommand{\gbSiglaMedir}[1]{%
+  \settowidth{\gbSiglaTmp}{#1}%
+  \ifdim\gbSiglaTmp>\gbSiglasAncho
+    \setlength{\gbSiglasAncho}{\gbSiglaTmp}%
+  \fi}
+\newenvironment{gbsiglas}
+  {\list{}{%
+     \setlength{\labelwidth}{\gbSiglasAncho}%
+     \setlength{\labelsep}{\gbSiglasSep}%
+     \setlength{\leftmargin}{\gbSiglasAncho}%
+     \addtolength{\leftmargin}{\gbSiglasSep}%
+     \setlength{\itemsep}{0pt}%
+     \setlength{\parsep}{0pt}%
+     \setlength{\topsep}{0pt}%
+     \renewcommand{\makelabel}[1]{##1\hfil}}}
+  {\endlist}
+
+% EL GLOSARIO DEL LIBRO (1.18.0): PÁRRAFO FRANCÉS (DECISIÓN DE
+% ALBERTO, 31/10). EL TÉRMINO Y LA DEFINICIÓN EN EL MISMO PÁRRAFO; LAS
+% LÍNEAS SIGUIENTES Y LOS DEMÁS PÁRRAFOS, SANGRADOS \gbGlosarioSangria.
+% LO ESCRIBE docbook-to-latex.xsl ASÍ, UNA LETRA POR VEZ:
+%   \gbGlosarioLetra{T}
+%   \begin{gbglosario}
+%   \item[]\gbGlosarioAncla{cap-9.gl-traveling}\gbGlosarioTermino{Traveling}%
+%     \gbGlosarioVease{cap-9.gl-travelling}{Travelling}
+%   \item[]\gbGlosarioAncla{…}\gbGlosarioTermino{\emph{Travelling}}\gbGlosarioSep
+%     Desplazamiento … \gbGlosarioRemite{cap-9.gl-plano-secuencia}{plano secuencia}.
+%   \end{gbglosario}
+% EL ASPECTO —LA LETRA, LA NEGRITA, LA SEPARACIÓN, «véase»— ES DE LA
+% ESTÉTICA, QUE PUEDE REDEFINIR ESTAS MACROS; ESTA CAPA GARANTIZA QUE
+% EXISTAN. «véase» VA EN MINÚSCULA Y DESPUÉS DE COMA, COMO EN LOS
+% ÍNDICES (DECISIÓN DE ALBERTO, 30/10, SC-77).
+\newlength{\gbGlosarioSangria}
+\setlength{\gbGlosarioSangria}{1.5em}
+\newcommand{\gbGlosarioLetra}[1]{%
+  \par\bigskip\noindent{\large\bfseries #1}\par\nopagebreak\smallskip}
+\newcommand{\gbGlosarioTermino}[1]{\textbf{#1}}
+% EL SEPARADOR ENTRE EL TÉRMINO Y LA DEFINICIÓN: SEMIRRAYA ENTRE
+% ESPACIOS, EL PRIMERO DURO PARA QUE LA RAYA NO EMPIECE UNA LÍNEA
+% (DECISIÓN DE ALBERTO, 31/10: «ONU – La Organización…»). EL CARÁCTER
+% VA LITERAL Y NO COMO -- : NO DEPENDE DE LAS LIGADURAS DE LA FUENTE
+\newcommand{\gbGlosarioSep}{\nobreakspace–\space}
+\newcommand{\gbGlosarioAncla}[1]{\phantomsection\label{#1}}
+\newcommand{\gbGlosarioRemite}[2]{\hyperref[#1]{#2}}
+\newcommand{\gbGlosarioVease}[2]{, véase \hyperref[#1]{#2}}
+\newenvironment{gbglosario}
+  {\list{}{%
+     \setlength{\leftmargin}{\gbGlosarioSangria}%
+     \setlength{\itemindent}{-\gbGlosarioSangria}%
+     \setlength{\labelwidth}{0pt}%
+     \setlength{\labelsep}{0pt}%
+     \setlength{\listparindent}{0pt}%
+     \setlength{\itemsep}{0.4\baselineskip}%
+     \setlength{\parsep}{0pt}%
+     \setlength{\topsep}{0pt}}}
+  {\endlist}
+
+
+
+% ============================================================
+% 3. BIBLIOGRAFÍA
+% ------------------------------------------------------------
+% EL ARCHIVO biblatex-<estandar>-config.tex ES RESPONSABLE DE
+% CARGAR biblatex CON EL ESTILO QUE CORRESPONDA. SON NUESTROS
+% ARCHIVOS, VIAJAN EN EL PAQUETE Y SE COPIAN AL PROYECTO: NO
+% SE DEPENDE DE NINGÚN ESTILO REGISTRADO EN TeX Live.
+%
+% LA RAMA bibtex (vancouver) NO ESTÁ IMPLEMENTADA. EL XSLT
+% CORTA ANTES DE GENERAR SI EL ESTILO LA REQUIERE.
+%
+% INMEDIATAMENTE DESPUÉS, LAS CADENAS EN CASTELLANO COMUNES A TODOS
+% LOS ESTILOS (cita-cadenas-es.tex): NECESITAN biblatex YA CARGADO.
+% ============================================================
+\input{cita-\estandar-config.tex}
+% EL REINICIO DE LAS CITAS POR CAPÍTULO (ibid., op. cit. Y LA PRIMERA
+% CITA COMPLETA). ESTABA EN CADA cita-*-config.tex; SALIÓ DE AHÍ PORQUE
+% ESOS ARCHIVOS LOS USAN TAMBIÉN LAS REVISTAS, CUYA CLASE NO TIENE
+% chapter. DESPUÉS DE CARGAR biblatex LA OPCIÓN SE ACEPTA Y RIGE IGUAL
+% (MEDIDO CON biblatex DE TeX Live 2023: EN EL SEGUNDO CAPÍTULO LA
+% CITA VUELVE A SALIR COMPLETA; SIN ELLA SALE «ibid.»)
+\ExecuteBibliographyOptions{citereset=chapter}
+\input{cita-cadenas-es.tex}
+
+% ============================================================
+% Índice de autores del aparato bibliográfico
+% ------------------------------------------------------------
+% Lo llena biblatex: con indexing=true en el estilo, cada nombre
+% citado y cada nombre de la bibliografía se indexan solos. El
+% editor no escribe ningún \index.
+%
+% esindex ORDENA LOS APELLIDOS COMPUESTOS CASTELLANOS COMO
+% CORRESPONDE: «de la Torre» SE ALFABETIZA POR Torre PERO SE
+% IMPRIME CON LA PARTÍCULA. SIN ÉL, EL ORDEN POR OMISIÓN LOS
+% MANDA A LA D.
+%
+% VA EN EL CONTRATO PORQUE ES LO QUE HACE QUE LA PIEZA
+% indice_autores_bibliografia DIGA LA VERDAD. EL \makeindex ES
+% DISEÑO Y VA EN LA ESTÉTICA.
+% ============================================================
+% LOS CARACTERES ! @ | SON SINTAXIS DEL ÍNDICE (NIVEL, CLAVE Y FORMATO):
+% UN NOMBRE QUE LOS CONTIENE, COMO «Democracy Now!», DEJA UNA CLAVE
+% VACÍA Y xindy ABORTA EL ÍNDICE ENTERO («CHAR: index 0 should be less
+% than the length of the string»). SE ESCAPAN CON LA COMILLA DE xindy,
+% ENTRE LLAVES PARA QUE esindex NO PARTA EN ELLOS. SOLO AFECTA AL
+% ÍNDICE: LA BIBLIOGRAFÍA IMPRIME EL NOMBRE TAL CUAL. ESCAPARLO EN EL
+% .bib NO SIRVE: CON babel spanish, "! SE IMPRIME COMO ¡.
+\ExplSyntaxOn
+\cs_new_protected:Npn \gb_escapar_indice:N #1
+  {
+    \tl_replace_all:Nnn #1 { ! } { {"!} }
+    \tl_replace_all:Nnn #1 { @ } { {"@} }
+    \tl_replace_all:Nnn #1 { | } { {"|} }
+  }
+\cs_new_protected:Npn \gbEscaparIndice
+  {
+    \gb_escapar_indice:N \namepartfamily
+    \gb_escapar_indice:N \namepartgiven
+    \gb_escapar_indice:N \namepartprefix
+    \gb_escapar_indice:N \namepartsuffix
+  }
+\ExplSyntaxOff
+\usepackage{esindex}
+% EL FORMATO DE PÁGINA VA EXPLÍCITO: CON hyperindex=false (GV-159)
+% hyperref YA NO LO AGREGA, Y SIN \hyperpage LA PÁGINA SALE SIN
+% ENLACE. esindex ACEPTA |formato (MEDIDO: LOS ENLACES SE CONSERVAN).
+\newcommand{\gbIndiceNombre}[1]{\esindex[names]{#1|hyperpage}}
+\DeclareIndexNameFormat{default}{%
+	\gbEscaparIndice
+	\usebibmacro{index:name}{\gbIndiceNombre}
+	{\namepartfamily}
+	{\namepartgiven}
+	{\namepartprefix}
+	{\namepartsuffix}}
+
+% ============================================================
+% ÍNDICES ONOMÁSTICO Y DE CONCEPTOS (CONTRATO 18, SC-77)
+% ------------------------------------------------------------
+% LOS CARGA EL EDITOR CON \index[onomastico]{…} Y
+% \index[concepto]{…} EN EL .md; docbook-to-latex.xsl LOS
+% VUELVE A ESCRIBIR CON EL FORMATO DE PÁGINA EXPLÍCITO:
+%   |hyperpage        LA PÁGINA, CON ENLACE (hyperref)
+%   |gbIndNota        LA MARCA ESTÁ EN UNA NOTA: «23 n.»
+%   |gbIndPrincipal   LA PÁGINA PRINCIPAL, EN NEGRITA
+% CADA FORMATO TIENE QUE ESTAR DECLARADO EN gbindice.xdy: SI NO,
+% xindy DESCARTA LA PÁGINA CON UN WARNING Y NADA MÁS (GV-160).
+% EL ESPACIO ANTES DE «n.» ES IRROMPIBLE: LA PÁGINA Y SU MARCA NO
+% SE SEPARAN EN DOS LÍNEAS.
+% ============================================================
+\newcommand{\gbIndNota}[1]{\hyperpage{#1}~n.}
+\newcommand{\gbIndPrincipal}[1]{\textbf{\hyperpage{#1}}}
+
+% ============================================================
+% 4. PÁGINAS Y SALTOS
+% ============================================================
+
+% ------------------------------------------------------------
+% \gbclearrecto — SALTA A LA PRÓXIMA PÁGINA IMPAR
+% \gbclearverso — SALTA A LA PRÓXIMA PÁGINA PAR
+% ------------------------------------------------------------
+% LA PÁGINA DE RELLENO LLEVA \hbox{} PORQUE UNA PÁGINA SIN
+% CONTENIDO NO SE EMITE. NO SE USA UN CARÁCTER BLANCO: ESO
+% DEJA TEXTO EXTRAÍBLE EN EL PDF, QUE APARECE AL COPIAR, EN
+% pdftotext Y EN UN LECTOR DE PANTALLA.
+% EL CONTADOR SIGUE CORRIENDO: SOLO SE OCULTA EL FOLIO.
+% ------------------------------------------------------------
+\makeatletter
+\newcommand{\gbclearrecto}{%
+  \clearpage
+  \ifodd\c@page\else
+    \thispagestyle{empty}\hbox{}\newpage
+  \fi}
+\newcommand{\gbclearverso}{%
+  \clearpage
+  \ifodd\c@page
+    \thispagestyle{empty}\hbox{}\newpage
+  \fi}
+% LA BLANCA QUE GENERA \cleardoublepage SALE, POR OMISIÓN, CON
+% EL FOLIO Y EL ENCABEZADO CORRIENTES. ESTE PARCHE LA DEJA
+% VACÍA, QUE ES LO QUE SE ESPERA DE UNA PÁGINA EN BLANCO.
+\renewcommand{\cleardoublepage}{\gbclearrecto}
+\makeatother
+
+% ------------------------------------------------------------
+% gbpaginaespecial / gbpaginaimagen
+% ------------------------------------------------------------
+% PIEZAS SUELTAS DE PRELIMINARES: UNA DEDICATORIA, UN
+% RECORDATORIO, UNA FOTO A PÁGINA ENTERA. VAN EN RECTO, SIN
+% FOLIO NI ENCABEZADO, Y SU VUELTA QUEDA EN BLANCO. NO LLEVAN
+% \chapter Y NO ENTRAN AL ÍNDICE.
+% LA DE IMAGEN ROMPE LA CAJA DE TEXTO; LA OTRA LA RESPETA.
+% ------------------------------------------------------------
+\newenvironment{gbpaginaespecial}
+  {\gbclearrecto\thispagestyle{empty}\begin{center}}
+  {\end{center}\gbclearrecto}
+
+\newenvironment{gbpaginaimagen}
+  {\gbclearrecto\thispagestyle{empty}%
+   \begingroup\centering\setlength{\parindent}{0pt}}
+  {\par\endgroup\gbclearrecto}
+
+% ------------------------------------------------------------
+% gbdedicatoria
+% ------------------------------------------------------------
+% LA DEDICATORIA ES UNA PIEZA SUELTA (fm-00 A fm-09) CON
+% DISEÑO PROPIO: LA PÁGINA DE gbpaginaespecial —RECTO, SIN
+% FOLIO NI ENCABEZADO, VUELTA EN BLANCO, SIN TÍTULO NI
+% ENTRADA EN EL SUMARIO— Y ADENTRO EL BLOQUE DEL EPÍGRAFE SIN
+% FILETE, PORQUE NO HAY SEGUNDA PARTE (\gbepigrafe CON #2
+% VACÍO): 60 % DE LA COLUMNA, A LA DERECHA, \small, TEXTO EN
+% BANDERA Y SIN CORTE DE PALABRA.
+% LA BAJADA DESDE EL TOPE DE CAJA ES \gbBajadaDedicatoria, DE
+% LA ESTÉTICA. EL \hbox{} ANTES DEL \vspace: UN ESPACIO
+% VERTICAL AL PRINCIPIO DE UNA PÁGINA SE DESCARTA SI NO HAY
+% NADA ANTES (EL MISMO RECURSO QUE \gbDisenoPortadilla).
+% LA MINIPAGE VA CON [t]: SU PRIMERA LÍNEA QUEDA EN LA LÍNEA
+% DEL PÁRRAFO QUE LA CONTIENE, Y LA BAJADA SE MIDE IGUAL CON
+% UNA LÍNEA DE DEDICATORIA QUE CON CINCO.
+% GEMELA DEL BLOQUE DE \gbepigrafe: UN CAMBIO DE DISEÑO DEL
+% EPÍGRAFE VA TAMBIÉN ACÁ.
+% ------------------------------------------------------------
+\newenvironment{gbdedicatoria}
+  {\gbclearrecto\thispagestyle{empty}%
+   \hbox{}\vspace{\gbBajadaDedicatoria}%
+   \par\noindent\hfill
+   \begin{minipage}[t]{.6\linewidth}%
+     \small\parindent=0pt\parskip=.5em
+     \hyphenpenalty=10000\exhyphenpenalty=10000
+     \raggedright}
+  {\par\end{minipage}\par\gbclearrecto}
+
+% ------------------------------------------------------------
+% gbcolofon
+% ------------------------------------------------------------
+% VA EN VERSO. NO PUEDE SER UN \chapter*: EN LA CLASE book,
+% \chapter FUERZA EL RECTO PORQUE @openright ESTÁ ACTIVO, Y
+% CUALQUIER SALTO PREVIO QUEDA ANULADO.
+% ------------------------------------------------------------
+\newenvironment{gbcolofon}
+  {\gbclearverso\thispagestyle{empty}\justifying}
+  {\clearpage}
+
+% ------------------------------------------------------------
+% LAS PRIMERAS DEL LIBRO (SC-25)
+% ------------------------------------------------------------
+% PIEZAS SIN CUERPO: EL GENERADOR EMITE LA MACRO Y LOS DATOS
+% ESTÁN EN preambulo-proyecto.tex. EL CONTRATO FIJA LA PÁGINA;
+% EL ASPECTO ESTÁ EN LA ESTÉTICA, EN \gbDisenoPortadilla,
+% \gbDisenoPortada Y \gbDisenoCreditos.
+%
+%   portadilla  IMPAR (iii, DESPUÉS DE LAS HOJAS DE CORTESÍA)
+%   portada     IMPAR (v); SU VUELTA EN BLANCO LA PONE
+%               \gbclearrecto
+%   creditos    PAR, LA VUELTA DE LA PORTADA (vi)
+%
+% SIN FOLIO NI ENCABEZADO, Y FUERA DEL SUMARIO: NO USAN
+% \chapter, QUE ADEMÁS FORZARÍA EL RECTO (VER gbcolofon).
+% NO SE USA gbpaginaespecial: DEJA LA VUELTA EN BLANCO, Y LA
+% VUELTA DE LA PORTADA SON LOS CRÉDITOS.
+% ------------------------------------------------------------
+\newcommand{\gbPortadilla}{%
+  \gbclearrecto\thispagestyle{empty}%
+  \gbDisenoPortadilla
+  \clearpage}
+\newcommand{\gbPortada}{%
+  \gbclearrecto\thispagestyle{empty}%
+  \gbDisenoPortada
+  \clearpage}
+\newcommand{\gbCreditos}{%
+  \gbclearverso\thispagestyle{empty}%
+  \gbDisenoCreditos
+  \clearpage}
+
+% SI UNA ESTÉTICA DE EDITORIAL NO DEFINE EL DISEÑO, EL LIBRO
+% COMPILA IGUAL CON UNO MÍNIMO. SE RESUELVE AL EMPEZAR EL
+% DOCUMENTO, CUANDO LA ESTÉTICA YA SE CARGÓ: \providecommand NO
+% TOCA LO QUE ELLA HAYA DEFINIDO.
+\AtBeginDocument{%
+  % UN SOLO #: \AtBeginDocument NO ES UNA DEFINICIÓN, Y ## DA
+  % «macro parameter character» (VERIFICADO)
+  \providecommand{\gbNombrePortada}[1]{#1}%
+  \providecommand{\gbNombreApertura}[1]{#1}%
+  \providecommand{\gbDisenoAutoresIndice}[1]{#1\newline}%
+  \providecommand{\gbDisenoApertura}[1]{%
+    \begin{center}#1\end{center}}%
+  % EL SUBTÍTULO CIERRA EL PÁRRAFO DEL TÍTULO Y ABRE EL SUYO, Y LO
+  % CIERRA DENTRO DEL GRUPO DE \normalsize: EL INTERLINEADO DE UN
+  % PÁRRAFO LO FIJA EL TAMAÑO VIGENTE AL CERRARLO. CON \\ EL
+  % SUBTÍTULO QUEDABA EN EL PÁRRAFO DEL TÍTULO, Y SUS LÍNEAS SALÍAN
+  % CON EL INTERLINEADO DE \LARGE. \endgraf Y NO \par: EL
+  % ARGUMENTO DE \part NO ADMITE \par (VERIFICADO).
+  \providecommand{\gbDisenoSubtituloCapitulo}[1]{%
+    \endgraf\vspace{0.3em}{\normalsize\mdseries\itshape #1\endgraf}}%
+  \providecommand{\gbDisenoPortadilla}{%
+    \begin{center}\LARGE\gbtitulo\par\end{center}}%
+  \providecommand{\gbDisenoPortada}{%
+    \begin{center}\gbautoriaportada\par
+    \ifx\gbleyendaautoria\empty\else\gbleyendaautoria\par\fi\bigskip
+    {\LARGE\gbtitulo\par}\bigskip
+    \gbsubtitulo\par\end{center}}%
+  \providecommand{\gbBajadaDedicatoria}{30mm}%
+  \providecommand{\gbDisenoCreditos}{%
+    \noindent\gbTextoCatalogacion\par\vfill
+    \noindent\gbTextoLegal\par}}
+
+% PANDOC ESCRIBE \tightlist EN LAS LISTAS DE LOS TEXTOS DE
+% CRÉDITOS. SU PLANTILLA LO DEFINE; UN FRAGMENTO NO LO TRAE.
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+% ============================================================
+% 5. ESTRUCTURA
+% ============================================================
+
+% ------------------------------------------------------------
+% \gbContadoresSinCapitulo
+% ------------------------------------------------------------
+% SE LLAMA UNA VEZ AL ENTRAR EN PRELIMINARES Y UNA VEZ AL
+% ENTRAR EN POSLIMINARES. NO POR PIEZA.
+%
+% EN ESAS DOS ZONAS \chapter NO EJECUTA \refstepcounter{chapter}
+% (book.cls, \@chapter, RAMA \if@mainmatter). ESE COMANDO ES LO
+% ÚNICO QUE INCREMENTA EL CONTADOR DE CAPÍTULO Y, A LA VEZ,
+% REINICIA LOS QUE DEPENDEN DE ÉL: section, footnote, figure,
+% table Y equation. SI NO CORRE, NO PASA NINGUNA DE LAS DOS.
+%
+% LLEVAR chapter A CERO ACTIVA LA GUARDA \ifnum \c@chapter>\z@
+% DE \thefigure, \thetable Y \theequation, QUE OMITE EL PREFIJO.
+% SIN ESTO, UNA FIGURA DE POSLIMINARES SALE "Figura 1.2", CON
+% EL NÚMERO DEL ÚLTIMO CAPÍTULO DEL CUERPO. VERIFICADO.
+%
+% EL REINICIO POR PIEZA DE NOTAS, FIGURAS, CUADROS Y ECUACIONES
+% NO VA ACÁ: LO HACE \gbCapituloSinNumero EN CADA PIEZA SIN
+% NÚMERO (CONTRATO 9).
+% ------------------------------------------------------------
+\newcommand{\gbContadoresSinCapitulo}{%
+  \setcounter{chapter}{0}%
+  \setcounter{section}{0}%
+  \setcounter{figure}{0}%
+  \setcounter{table}{0}%
+  \setcounter{equation}{0}%
+  \setcounter{gbcodigo}{0}%
+}
+
+% ------------------------------------------------------------
+% NUMERACIÓN POR PIEZA (CONTRATO 9)
+% ------------------------------------------------------------
+% REGLA: EN UN CAPÍTULO NUMERADO, LAS FIGURAS, LOS CUADROS Y LAS
+% ECUACIONES VAN POR CAPÍTULO (2.1, 2.2; A.1 EN LOS APÉNDICES),
+% COMO LOS NUMERA LA CLASE. EN TODA PIEZA SIN NÚMERO —DE
+% PRELIMINARES, DEL CUERPO O DE POSLIMINARES— REINICIAN EN 1
+% DENTRO DE LA PIEZA: 1, 2, 3. EL EPUB Y EL HTML REPITEN
+% EXACTAMENTE ESTE NÚMERO (SC-31).
+%
+% \gbReiniciarPieza LO LLAMA \gbCapituloSinNumero, QUE ABRE
+% TODA PIEZA SIN NÚMERO EN CUALQUIER ZONA: ASÍ LA REGLA VIVE EN
+% UN SOLO LUGAR Y NO DEPENDE DE QUE EL main.tex SEPA EN QUÉ ZONA
+% ESTÁ CADA TIPO. REINICIA TAMBIÉN LA NOTA AL PIE, QUE YA IBA
+% POR PIEZA. UN CAPÍTULO NUMERADO NO LO NECESITA: \chapter
+% REINICIA SUS CONTADORES.
+%
+% DOS PIEZAS CON SU «Figura 1» NO CHOCAN EN \label: LAS
+% ETIQUETAS SON LOS xml:id (fig-mapa). LO QUE CHOCA ES EL ANCLA
+% INTERNA DE hyperref, \theHfigure, QUE VALE \theHchapter.N:
+% CON chapter EN CERO LAS DOS FIGURAS QUEDAN «figure.0.1», EL
+% REGISTRO DICE «ignoring duplicate destination» Y EL ENLACE A
+% LA SEGUNDA LLEVA A LA PRIMERA (VERIFICADO CON book Y hyperref
+% SOLOS). LA ESTÉTICA ACTUAL CARGA caption, CUYAS ANCLAS
+% (figure.caption.N) YA SON ÚNICAS: EL AJUSTE ESTÁ ACÁ PARA QUE
+% LA GARANTÍA NO DEPENDA DE LA ESTÉTICA QUE PONGA UNA EDITORIAL.
+% EL CONTADOR gbpieza, QUE AVANZA EN CADA REINICIO, ENTRA EN EL
+% ANCLA Y LA HACE ÚNICA. SE REGISTRA EN EL GANCHO DE CARGA DE
+% hyperref (COMO \gbCorteTitulo): hyperref SE CARGA EN LA
+% ÚLTIMA CAPA.
+%
+% EN EL CUERPO EL CONTADOR DE CAPÍTULO NO SE TOCA (VER
+% \gbPiezaSinNumerar), ASÍ QUE LA GUARDA DE LA CLASE NO
+% ALCANZA: UNA FIGURA DE LAS CONCLUSIONES SALDRÍA «3.1». POR ESO
+% \thefigure, \thetable Y \theequation CONSULTAN ADEMÁS
+% \ifgbPiezaSinNumero, QUE ENCIENDE \gbCapituloSinNumero Y APAGA
+% \gbCapitulo. EL RESTO DE LA DEFINICIÓN ES LA DE book.cls.
+% VERIFICADO: PRÓLOGO 1, INTRODUCCIÓN 1, CAPÍTULO 1.1,
+% CONCLUSIONES 1, APÉNDICE A.1, SIN ANCLAS REPETIDAS.
+% ------------------------------------------------------------
+\newcounter{gbpieza}
+% EL CONTADOR DE LOS LISTADOS DE CÓDIGO (SC-42) LO DECLARA EL
+% CONTRATO COMÚN; ACÁ SE LE SUMA EL REINICIO CON EL CAPÍTULO, COMO
+% figure EN book.cls, Y SU \the SIGUE LA MISMA REGLA
+\counterwithin*{gbcodigo}{chapter}
+\newif\ifgbPiezaSinNumero
+\newcommand{\gbReiniciarPieza}{%
+  \stepcounter{gbpieza}%
+  \setcounter{footnote}{0}%
+  \setcounter{figure}{0}%
+  \setcounter{table}{0}%
+  \setcounter{equation}{0}%
+  \setcounter{gbcodigo}{0}}
+\makeatletter
+\renewcommand{\thefigure}{%
+  \ifgbPiezaSinNumero\else\ifnum\c@chapter>\z@\thechapter.\fi\fi
+  \@arabic\c@figure}
+\renewcommand{\thetable}{%
+  \ifgbPiezaSinNumero\else\ifnum\c@chapter>\z@\thechapter.\fi\fi
+  \@arabic\c@table}
+\renewcommand{\theequation}{%
+  \ifgbPiezaSinNumero\else\ifnum\c@chapter>\z@\thechapter.\fi\fi
+  \@arabic\c@equation}
+\renewcommand{\thegbcodigo}{%
+  \ifgbPiezaSinNumero\else\ifnum\c@chapter>\z@\thechapter.\fi\fi
+  \@arabic\c@gbcodigo}
+\makeatother
+\AddToHook{package/hyperref/after}{%
+  \renewcommand{\theHfigure}{\theHchapter.\arabic{gbpieza}.\arabic{figure}}%
+  \renewcommand{\theHtable}{\theHchapter.\arabic{gbpieza}.\arabic{table}}%
+  \renewcommand{\theHequation}{\theHchapter.\arabic{gbpieza}.\arabic{equation}}%
+  % hyperref NO DEFINE \theH DE UN CONTADOR PROPIO HASTA QUE SE USA:
+  % \def Y NO \renewcommand, QUE FALLA CON «undefined» (MEDIDO)
+  \def\theHgbcodigo{\theHchapter.\arabic{gbpieza}.\arabic{gbcodigo}}}
+
+% ------------------------------------------------------------
+% \gbPiezaSinNumerar
+% ------------------------------------------------------------
+% PARA UNA PIEZA SIN NUMERAR QUE VA EN LA ZONA DE CUERPO. EL
+% CASO TÍPICO SON LAS CONCLUSIONES, QUE DEBEN PRECEDER A
+% \appendix PARA QUE LOS APÉNDICES NUMEREN CON LETRA.
+%
+% COMO ESAS PIEZAS SE EMITEN CON \chapter*, NO CORRE
+% \refstepcounter{chapter} Y NO SE REINICIA NADA: SU PRIMERA
+% NOTA AL PIE ARRANCA DONDE LA DEJÓ EL CAPÍTULO ANTERIOR.
+% VERIFICADO.
+%
+% NO SE TOCA EL CONTADOR DE CAPÍTULO: EL APÉNDICE POSTERIOR LO
+% NECESITA INTACTO, Y \appendix YA LO LLEVA A CERO POR SU
+% CUENTA. FIGURAS, CUADROS Y ECUACIONES LOS REINICIA
+% \gbCapituloSinNumero (CONTRATO 9, ARRIBA).
+% ------------------------------------------------------------
+% TAMBIÉN APAGA LA NUMERACIÓN DE SECCIONES. SIN ESO, LA
+% PRIMERA SECCIÓN DE LAS CONCLUSIONES SALE "1.1", QUE COLISIONA
+% CON LA SECCIÓN 1.1 REAL DEL CAPÍTULO 1: \thesection ES
+% \thechapter.\arabic{section} Y EL CONTADOR DE CAPÍTULO SIGUE
+% EN 1. VERIFICADO EN EL SUMARIO.
+% LA ZONA DE APÉNDICES LA VUELVE A ENCENDER.
+\newcommand{\gbPiezaSinNumerar}{%
+  \setcounter{footnote}{0}%
+  \setcounter{section}{0}%
+  \setcounter{secnumdepth}{0}%
+}
+
+% ------------------------------------------------------------
+% \gbParte{título plano}{título compuesto}{subtítulo}
+% ------------------------------------------------------------
+% LAS PARTES NO SON ARCHIVOS: SON METADATOS DE partes_libro Y
+% LAS EMITE GAMBAS EN EL main.tex. NO LLEVAN TEXTO PROPIO.
+% EL SUBTÍTULO PUEDE VENIR VACÍO. AL ÍNDICE VA SOLO EL TÍTULO,
+% EN SU VERSIÓN PLANA (CONTRATO 6, SC-28).
+% EL SUBTÍTULO VA EN SU PROPIO PÁRRAFO, CERRADO DENTRO DE
+% \normalsize, PARA QUE TOME SU INTERLINEADO Y NO EL DEL TÍTULO
+% (VER \gbDisenoSubtituloCapitulo). \endgraf PORQUE EL ARGUMENTO
+% DE \part NO ADMITE \par.
+% ------------------------------------------------------------
+\newcommand{\gbParte}[3]{%
+  \part[#1]{#2%
+    \ifstrempty{#3}{}{\endgraf\vspace{0.4em}{\normalsize\mdseries\itshape #3\endgraf}}%
+  }}
+
+% ------------------------------------------------------------
+% \gbCapitulo{título plano}{título compuesto}{subtítulo}
+% \gbCapituloSinNumero{título plano}{título compuesto}{subtítulo}
+% ------------------------------------------------------------
+% LAS EMITE docbook-to-latex.xsl PARA ABRIR CADA PIEZA CON
+% CUERPO (CONTRATO 6). LA COMPUESTA LLEVA EL CORTE DEL EDITOR Y
+% VA A LA APERTURA; LA PLANA VA AL SUMARIO Y A LOS MARCADORES.
+% ES EL PATRÓN \chapter[sumario]{título}.
+%
+% LA SIN NÚMERO ES \chapter* MÁS \addcontentsline: ENTRA AL
+% SUMARIO SIN NÚMERO. LO QUE ESCRIBE EN EL .toc PASA POR EL
+% \addcontentsline ENVUELTO DE LA AUTORÍA (CONTRATO 5).
+%
+% EL SUBTÍTULO PUEDE VENIR VACÍO Y NO VA AL SUMARIO. SU ASPECTO
+% LO DA \gbDisenoSubtituloCapitulo, QUE LA ESTÉTICA PUEDE
+% REDEFINIR; SI NO LO HACE, VALE EL DE ABAJO.
+% ------------------------------------------------------------
+\newcommand{\gbTituloConSubtitulo}[2]{%
+  #1\ifstrempty{#2}{}{\gbDisenoSubtituloCapitulo{#2}}}
+% \gbCapitulo APAGA \ifgbPiezaSinNumero: UN CAPÍTULO NUMERADO
+% DESPUÉS DE UNA PIEZA SIN NÚMERO DEL CUERPO VUELVE A LLEVAR EL
+% PREFIJO (CONTRATO 9).
+\newcommand{\gbCapitulo}[3]{%
+  \global\gbPiezaSinNumerofalse
+  \chapter[#1]{\gbTituloConSubtitulo{#2}{#3}}}
+% \gbCapituloSinNumero REINICIA LOS CONTADORES DE LA PIEZA Y
+% ENCIENDE \ifgbPiezaSinNumero (CONTRATO 9).
+\newcommand{\gbCapituloSinNumero}[3]{%
+  \gbReiniciarPieza
+  \global\gbPiezaSinNumerotrue
+  \chapter*{\gbTituloConSubtitulo{#2}{#3}}%
+  \addcontentsline{toc}{chapter}{#1}}
+
+% ============================================================
+% 9. COLOFÓN
+% ------------------------------------------------------------
+% LAS FUENTES Y LA VERSIÓN SON VALORES, NO TEXTO ESCRITO. SI
+% UNA EDITORIAL REEMPLAZA LA ESTÉTICA Y CAMBIA LAS FUENTES,
+% EL COLOFÓN SIGUE DICIENDO LA VERDAD SIN QUE NADIE SE
+% ACUERDE DE EDITARLO.
+% LA FECHA ES LA DE PUBLICACIÓN Y NO LA DEL DÍA: UNA MARCA DE
+% TIEMPO HARÍA QUE CADA COMPILACIÓN PRODUJERA UN DIFF AUNQUE
+% NADA HUBIERA CAMBIADO.
+% ============================================================
+% SI LA ESTÉTICA NO LAS DECLARA, EL COLOFÓN LO DICE EN VEZ DE DAR UN
+% "Undefined control sequence" QUE NO EXPLICA NADA.
+\providecommand{\gbfuentetexto}{(sin declarar)}
+\providecommand{\gbfuentetitulos}{(sin declarar)}
+\providecommand{\gbversion}{(sin version)}
+
+% EL RECUADRO SE DEFINE COMO ESTILO Y NO EN LÍNEA: ASÍ UNA EDITORIAL
+% QUE QUIERA OTRO ASPECTO REDEFINE gbcolofoncaja SIN TOCAR EL TEXTO,
+% QUE ES LO QUE EL CONTRATO GARANTIZA.
+\tcbset{gbcolofoncaja/.style={
+  colback=black!7,
+  colframe=black!50,
+  boxrule=0.7pt,
+  arc=3mm,
+  left=8pt, right=8pt, top=8pt, bottom=8pt,
+  boxsep=0pt}}
+
+\newcommand{\gbTextoColofon}{%
+  \begin{tcolorbox}[gbcolofoncaja]
+    La composición tipográfica de este libro se realizó con
+    gbpublisher versión~\gbversion, bajo un modelo de fuente única que
+    garantiza la trazabilidad entre el original y cada una de sus
+    salidas (HTML, ePub y PDF). Las familias tipográficas utilizadas son
+    \gbfuentetexto\ para el texto e \gbfuentetitulos\ para los
+    títulos. El proyecto se encuentra disponible en
+    \url{https://github.com/albertomoyano/gbpublisher}.
+  \end{tcolorbox}}

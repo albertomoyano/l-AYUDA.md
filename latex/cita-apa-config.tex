@@ -1,0 +1,92 @@
+% ESTILO: APA 7.ª edición (biblatex-apa)
+% ============================================================
+% cita-apa-config.tex
+% ------------------------------------------------------------
+% DEFINICIÓN COMPLETA DEL ESTILO DE CITA APA PARA gbpublisher.
+% ARCHIVO AUTOCONTENIDO: CARGA EL PAQUETE Y HACE SUS AJUSTES.
+%
+% LO CONSUMEN LAS DOS RAMAS:
+%   revistas — \input con ruta absoluta a ~/.gbpublisher/latex/
+%   libros   — copiado a {proyecto}/latex/, \input por nombre
+%
+% POR ESO EL \usepackage VA ACÁ Y NO EN EL PREÁMBULO QUE LO
+% LLAMA: LAS OPCIONES style, backend Y sorting SON PARTE DE LA
+% DEFINICIÓN DEL ESTILO, NO DEL DOCUMENTO. SI QUEDARAN AFUERA
+% HABRÍA DOS LUGARES DONDE MIRAR CUANDO UNA CITA SALE DISTINTA.
+%
+% PRECONDICIÓN: babel Y csquotes YA CARGADOS. ES EL ORDEN QUE
+% PIDE LA DOCUMENTACIÓN DE biblatex.
+%
+% NOTA: style=apa VIENE DEL PAQUETE biblatex-apa, QUE ESTÁ EN
+% TeX Live. ESTE ARCHIVO SON NUESTROS AJUSTES SOBRE UN ESTILO
+% DE TeX Live, NO UN ESTILO PROPIO.
+% ============================================================
+
+\usepackage[
+  style=apa,
+  sortcites=true,
+  backend=biber,
+  backref=false,
+  indexing=true
+]{biblatex}
+\DeclareLanguageMapping{spanish}{spanish-apa}
+
+\renewbibmacro*{bibindex}{%
+	\ifbibindex
+	{\indexnames{author}\indexnames{editor}\indexnames{translator}}
+	{}}
+\renewbibmacro*{citeindex}{%
+	\ifciteindex
+	{\indexnames{labelname}}
+	{}}
+
+% --- Sangría de referencias ---
+\setlength{\bibhang}{2em}
+
+% --- Definiciones para el tratamiento de las url ---
+\defcounter{biburlnumpenalty}{3000}
+\defcounter{biburlucpenalty}{6000}
+\defcounter{biburllcpenalty}{9000}
+
+% --- STRINGS PROPIOS PARA TIPOS DE EDITOR ---
+% biblatex-apa NO TRAE comp., coord., dir., col. NI org., QUE
+% SON DE USO CORRIENTE EN LA EDICIÓN ACADÉMICA EN CASTELLANO.
+\NewBibliographyString{typecompiler}
+\NewBibliographyString{typecompilers}
+\NewBibliographyString{typecoordinator}
+\NewBibliographyString{typecoordinators}
+\NewBibliographyString{typecollaborator}
+\NewBibliographyString{typecollaborators}
+\NewBibliographyString{typeorganizer}
+\NewBibliographyString{typeorganizers}
+\NewBibliographyString{typedirection}
+\NewBibliographyString{typedirections}
+\NewBibliographyString{typecontinuator}
+\NewBibliographyString{typecontinuators}
+\NewBibliographyString{typeredactor}
+\NewBibliographyString{typeredactors}
+\NewBibliographyString{typereviser}
+\NewBibliographyString{typerevisers}
+\NewBibliographyString{typeeditor}
+\NewBibliographyString{typeeditors}
+
+\DefineBibliographyStrings{spanish}{%
+  typecompiler      = {comp\adddot},
+  typecompilers     = {comps\adddot},
+  typecoordinator   = {coord\adddot},
+  typecoordinators  = {coords\adddot},
+  typecollaborator  = {col\adddot},
+  typecollaborators = {cols\adddot},
+  typeorganizer     = {org\adddot},
+  typeorganizers    = {orgs\adddot},
+  typedirection     = {dir\adddot},
+  typedirections    = {dirs\adddot},
+  typecontinuator   = {cont\adddot},
+  typecontinuators  = {conts\adddot},
+  typeredactor      = {red\adddot},
+  typeredactors     = {reds\adddot},
+  typereviser       = {rev\adddot},
+  typerevisers      = {revs\adddot},
+  typeeditor       = {ed\adddot},
+  typeeditors      = {eds\adddot},
+}
