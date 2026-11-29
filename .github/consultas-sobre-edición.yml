@@ -1,0 +1,47 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Este espacio es para preguntas sobre el trabajo de edición: cómo editar libros y revistas académicas, normativas, estándares y buenas prácticas.
+
+        Si gbpublisher falla, no hace algo o lo hace mal, eso va como *issue* en el [repositorio de la aplicación](https://github.com/albertomoyano/gbpublisher/issues/new/choose), no acá.
+
+        **Esta consulta es pública.** Cualquier persona puede leerla y queda indexada por los buscadores. No incluyas manuscritos inéditos, datos personales de autoras y autores, dictámenes de evaluación ni ningún material que no puedas mostrar abiertamente.
+
+  - type: dropdown
+    id: tema
+    attributes:
+      label: Tema
+      description: El área a la que corresponde la consulta.
+      options:
+        - Edición de libros
+        - Edición de revistas
+        - Normativas y estándares (JATS, DocBook, Crossref, SciELO, etc.)
+        - Composición y tipografía
+        - Otro
+    validations:
+      required: true
+
+  - type: textarea
+    id: consulta
+    attributes:
+      label: Consulta
+      description: ¿Qué necesitás resolver?
+    validations:
+      required: true
+
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto
+      description: Tipo de publicación, indexador o norma involucrada, qué probaste. Opcional, pero ayuda a responder mejor.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: privacidad
+    attributes:
+      label: Confirmación
+      options:
+        - label: Mi consulta no incluye material confidencial ni datos personales de terceros.
+          required: true
